@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+<meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>毎日ダッシュボード 佐野・足利</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --paper:#ffffff;
+        --paper-soft:#faf8f3;
+        --sumi:#23211c;
+        --sumi-2:#4a463c;
+        --sumi-3:#8a8578;
+        --gold:#a67c2e;
+        --gold-soft:#c9a45c;
+        --gold-bg:#f6efdd;
+        --line:#e8e2d3;
+        --line-strong:#d6cdb6;
+        --red:#9c2b1e;
+        --sano:#a67c2e;
+        --ashi:#2b4f9c;
+        --ashi-bg:#eef2f9;
+      }
+      *{box-sizing:border-box}
+      html{-webkit-text-size-adjust:100%}
+      body{margin:0;background:var(--paper);color:var(--sumi);font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:15px;line-height:1.78}
+      .wrap{max-width:820px;margin:0 auto;padding:0 24px 56px}
+      @media(max-width:640px){.wrap{padding:0 18px 44px}}
+
+      /* ① ヘッダー */
+      header{padding:40px 0 28px;border-bottom:3px double var(--gold-soft);text-align:center}
+      .kicker{font-size:11px;letter-spacing:.38em;color:var(--gold);font-weight:700;margin:0 0 12px}
+      h1{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(24px,5.5vw,34px);font-weight:700;letter-spacing:.07em;line-height:1.35;margin:0}
+      .date-line{font-family:"Noto Serif JP",serif;font-size:clamp(18px,4.2vw,22px);margin:14px 0 0;color:var(--sumi);letter-spacing:.04em}
+      .date-line .sun{color:var(--red);font-weight:700}
+      .weather-line{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--sumi-2)}
+      .weather-line b{color:var(--sumi);font-size:16px}
+      .hours{margin:22px auto 0;max-width:560px;text-align:left;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+      .hour-row{display:flex;align-items:baseline;gap:14px;padding:11px 4px}
+      .hour-row + .hour-row{border-top:1px solid var(--line)}
+      .hour-store{flex:none;width:76px;font-family:"Noto Serif JP",serif;font-weight:700;font-size:15px;letter-spacing:.06em}
+      .hour-row.sano .hour-store{color:var(--sano)}
+      .hour-row.ashi .hour-store{color:var(--ashi)}
+      .hour-time{font-weight:700;font-size:15px;letter-spacing:.02em}
+      .hour-time .tag{font-size:11px;font-weight:700;border:1px solid currentColor;padding:1px 6px;margin-left:6px;vertical-align:2px;letter-spacing:.06em}
+      .hour-row.sano .tag{color:var(--sano);background:var(--gold-bg);border-color:var(--gold-soft)}
+      .hour-lo{margin-left:auto;flex:none;font-size:12px;color:var(--sumi-3);white-space:nowrap}
+      @media(max-width:560px){
+        .hour-row{flex-wrap:wrap;gap:4px 12px;padding:12px 2px}
+        .hour-lo{margin-left:90px}
+      }
+
+      /* セクション共通 */
+      section{margin-top:56px}
+      .sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:20px}
+      .sec-head h2{font-family:"Noto Serif JP",serif;font-size:19px;font-weight:700;letter-spacing:.1em;margin:0}
+      .sec-head::before{content:"";width:8px;height:8px;background:var(--gold);transform:rotate(45deg);flex:none;align-self:center}
+      .sec-head .sub{font-size:12px;color:var(--sumi-3);letter-spacing:.05em}
+
+      /* ジャンプボタン（ピル型・上部固定） */
+      html{scroll-behavior:smooth}
+      .jump-nav{position:sticky;top:0;z-index:20;display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;padding:12px 0;background:var(--paper);border-bottom:1px solid var(--line)}
+      .jump-btn{flex:1 1 0;display:block;background:#fff;border:1.5px solid var(--line-strong);border-radius:999px;font-family:"Noto Serif JP",serif;font-size:15px;font-weight:700;letter-spacing:.05em;color:var(--sumi-2);padding:11px 10px;text-align:center;text-decoration:none;white-space:nowrap;transition:background .15s ease,color .15s ease,border-color .15s ease}
+      .jump-btn:hover{border-color:var(--gold-soft);color:var(--sumi);background:var(--gold-bg)}
+      .jump-btn:active{background:var(--gold);border-color:var(--gold);color:#fff}
+      .jump-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+      section[id]{scroll-margin-top:84px}
+      .jump-nav + section{margin-top:38px}
+      @media(max-width:560px){
+        .jump-nav{gap:8px}
+        .jump-btn{font-size:13px;padding:10px 4px;letter-spacing:.02em}
+      }
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto}
+        .jump-btn{transition:none}
+      }
+
+      /* ② 今日のポイント */
+      .points{border:1px solid var(--line-strong)}
+      .point{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding:22px 22px;background:#fff}
+      .point + .point{border-top:1px solid var(--line)}
+      .point.sano{background:#fdfaf2;box-shadow:inset 5px 0 0 var(--sano)}
+      .point.ashi{background:#f7f9fd;box-shadow:inset 5px 0 0 var(--ashi)}
+      .point-store{flex:none;width:76px;font-family:"Noto Serif JP",serif;font-weight:700;font-size:17px;letter-spacing:.05em}
+      .point.sano .point-store{color:var(--sano)}
+      .point.ashi .point-store{color:var(--ashi)}
+      .point-level{flex:none;font-family:"Noto Serif JP",serif;font-weight:700;font-size:25px;letter-spacing:.06em;line-height:1.3}
+      .point-level strong{color:var(--red)}
+      .point-reason{color:var(--sumi-2);font-size:14px}
+      .point-reason::before{content:"―";margin-right:8px;color:var(--sumi-3)}
+      .point-evidence{flex:1 1 100%;margin:14px 0 0;padding:12px 0 0 92px;border-top:1px dashed var(--line)}
+      .point-evidence .ev-label{font-size:10.5px;font-weight:700;letter-spacing:.16em;color:var(--sumi-3);display:block;margin:0 0 5px}
+      .point-evidence ul{margin:0;padding:0;list-style:none}
+      .point-evidence li{position:relative;font-size:12.5px;line-height:1.65;color:var(--sumi-2);padding-left:14px}
+      .point-evidence li + li{margin-top:2px}
+      .point-evidence li::before{content:"";position:absolute;left:1px;top:.62em;width:5px;height:5px;transform:rotate(45deg)}
+      .point.sano .point-evidence li::before{background:var(--sano)}
+      .point.ashi .point-evidence li::before{background:var(--ashi)}
+      @media(max-width:560px){
+        .point{gap:2px 12px;padding:16px 16px}
+        .point-reason{width:100%;padding-left:88px}
+        .point-reason::before{display:none}
+        .point-evidence{padding-left:88px}
+      }
+      @media(max-width:420px){
+        .point-evidence{padding-left:14px}
+        .point-reason{padding-left:0}
+      }
+      .tiny-note{font-size:11.5px;color:var(--sumi-3);margin:8px 2px 0}
+      .surge-note{display:block;background:#f3e3ae;border:3px solid var(--gold);padding:0;margin:14px 0 0;overflow:hidden;box-shadow:0 2px 0 rgba(166,124,46,.35)}
+      .surge-note .surge-label{display:block;background:linear-gradient(90deg,var(--gold) 0%,var(--gold-soft) 100%);font-family:"Noto Serif JP",serif;font-weight:700;font-size:17px;letter-spacing:.12em;color:#2a2005;padding:9px 16px;line-height:1.4}
+      .surge-note > span:last-child{display:block;padding:14px 16px 15px;font-size:16px;font-weight:700;color:var(--sumi);line-height:1.75;letter-spacing:.01em}
+      .surge-note b{font-weight:700}
+      .surge-note--week{margin:-6px 0 16px}
+      .level-guide{font-size:12px;color:var(--sumi-2);background:var(--paper-soft);border:1px solid var(--line);padding:10px 14px;margin:0 0 14px;line-height:1.75}
+      .level-guide b{color:var(--sumi)}
+      .point-vs{flex:none;font-size:12px;color:var(--sumi-3);letter-spacing:.03em}
+      .point-sales{flex:1 1 100%;margin:10px 0 0;padding-left:92px;font-size:14px;color:var(--sumi-2)}
+      .point-sales .sales-label{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--sumi-3);margin-right:10px}
+      .point-sales b{font-family:"Noto Serif JP",serif;font-size:22px;font-weight:700;color:var(--sumi);letter-spacing:.02em}
+      .point-sales .sales-note{display:block;font-size:11.5px;color:var(--sumi-3);margin-top:2px}
+      @media(max-width:560px){.point-sales{padding-left:88px}}
+      @media(max-width:420px){.point-sales{padding-left:0}}
+
+      /* ③ イベント */
+      .event-list{border-top:1px solid var(--line-strong)}
+      .event-row{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:19px 4px;border-bottom:1px solid var(--line);align-items:start}
+      .event-main{min-width:0}
+      .event-name{font-family:"Noto Serif JP",serif;font-weight:700;font-size:16px;line-height:1.5;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+      .final{font-family:"Noto Sans JP",sans-serif;font-size:11px;font-weight:700;color:#fff;background:var(--red);padding:1px 7px;letter-spacing:.06em;white-space:nowrap}
+      .event-meta{font-size:13px;color:var(--sumi-2);margin:2px 0 0}
+      .event-meta .dot{color:var(--sumi-3);margin:0 6px}
+      .impact{flex:none;font-size:11.5px;font-weight:700;letter-spacing:.05em;border:1px dashed var(--gold);color:#6b5316;background:#fbf6e9;padding:3px 8px;white-space:nowrap;margin-top:2px}
+      .event-desc{font-size:13px;color:var(--sumi-2);margin:3px 0 0;line-height:1.6}
+      .impact.sano{border-color:var(--sano);color:var(--sano);background:var(--gold-bg)}
+      .impact.ashi{border-color:var(--ashi);color:var(--ashi);background:var(--ashi-bg)}
+      @media(max-width:560px){
+        .event-row{grid-template-columns:1fr}
+        .impact{justify-self:start}
+      }
+
+      /* ④ 今週の見通し（7日間） */
+      .outlook{width:100%;border-collapse:collapse;font-size:13.5px}
+      .outlook th{font-size:12px;letter-spacing:.1em;color:var(--sumi-3);font-weight:700;text-align:left;padding:8px 12px;border-bottom:1px solid var(--line-strong)}
+      .outlook th.th-sano{color:var(--sano)}
+      .outlook th.th-ashi{color:var(--ashi)}
+      .outlook td{padding:17px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sumi-2)}
+      .outlook td.is-closed{background:#f4f2ec}
+      .outlook tr.weekend td{background:#fdfaf2}
+      .outlook tr.weekend-ashi td{background:#fdfaf2}
+      .outlook .d{font-family:"Noto Serif JP",serif;font-weight:700;font-size:15px;color:var(--sumi);white-space:nowrap;line-height:1.4}
+      .outlook .d .sat{color:#2b4f9c}
+      .outlook .d .sun{color:var(--red)}
+      .outlook .d small{display:block;font-family:"Noto Sans JP",sans-serif;font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.12em}
+      .outlook .closed{color:var(--sumi-3);font-weight:700}
+      .outlook .hours-line{display:block;font-weight:500;color:var(--sumi);font-size:13.5px;line-height:1.5;white-space:nowrap}
+      .outlook .through-tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--sano);background:var(--gold-bg);border:1px solid var(--gold-soft);padding:0 5px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+      .outlook .sales-line{display:block;margin-top:3px;font-size:12.5px;color:var(--sumi-2);line-height:1.5}
+      .outlook .sales-line .s-label{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--sumi-3);margin-right:6px}
+      .outlook .sales-line b{color:var(--sumi);font-size:13.5px;letter-spacing:.01em}
+      .outlook .closed-note{display:block;font-size:12px;color:var(--sumi-3);margin-top:2px}
+      .outlook .d .w{display:block;font-family:"Noto Sans JP",sans-serif;font-size:11.5px;font-weight:400;color:var(--sumi-3);letter-spacing:.02em}
+      .outlook .sales-note{display:block;font-size:11.5px;color:var(--sumi-3);margin-top:2px}
+      @media(max-width:640px){
+        .outlook thead{display:none}
+        .outlook,.outlook tbody,.outlook tr,.outlook td{display:block;width:100%}
+        .outlook tr{padding:17px 2px;border-bottom:1px solid var(--line)}
+        .outlook td{border:none;padding:3px 0}
+        .outlook td::before{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--sumi-3);margin-right:8px}
+        .outlook td.c-sano::before{content:"佐野本店";color:var(--sano)}
+        .outlook td.c-ashi::before{content:"足利店";color:var(--ashi)}
+        .outlook .d{margin-bottom:6px}
+        .outlook .hours-line{white-space:normal}
+        .outlook td.c-sano,.outlook td.c-ashi{padding-left:2px}
+      }
+
+      footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--sumi-3);line-height:1.8}
+      footer a{color:var(--gold);text-decoration:none}
+      footer a:hover{text-decoration:underline}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ① ヘッダー -->
+      <header>
+        <p class="kicker">麺処りょうや 毎朝の見通し</p>
+        <h1>毎日ダッシュボード 佐野・足利</h1>
+        <p class="date-line">2026年11月27日（金）</p>
+        <p class="weather-line">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.4" fill="#c9a45c"/><g stroke="#c9a45c" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></g></svg>
+          <b>晴れ時々曇り</b><span>佐野・足利　最高17℃前後、夜遅くに小雨の可能性あり</span>
+        </p>
+        <div class="hours" aria-label="今日の営業時間">
+          <div class="hour-row sano">
+            <span class="hour-store">佐野本店</span>
+            <span class="hour-time">11:00〜15:00 ／ 17:00〜21:00</span>
+            <span class="hour-lo">L.O. 14:30／20:30</span>
+          </div>
+          <div class="hour-row ashi">
+            <span class="hour-store">足利店</span>
+            <span class="hour-time">11:30〜15:00 ／ 17:00〜21:00</span>
+            <span class="hour-lo">L.O. 14:30／20:30</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- セクションへのジャンプボタン -->
+      <nav class="jump-nav" aria-label="セクションへのジャンプ">
+        <a class="jump-btn" href="#sec-point">今日のポイント</a>
+        <a class="jump-btn" href="#sec-event">今日のイベント</a>
+        <a class="jump-btn" href="#sec-week">週間の予定</a>
+      </nav>
+
+      <!-- ② 今日のポイント -->
+      <section id="sec-point" aria-labelledby="point-head">
+        <div class="sec-head"><h2 id="point-head">今日のポイント</h2></div>
+        <p class="level-guide">見込みの目安：<b>強め</b>＝普段の同じ曜日より来店が増える見込み／<b>通常</b>＝普段どおり／<b>弱め</b>＝普段より静か。あくまで見込み（推定）です。</p>
+        <div class="points">
+          <div class="point sano">
+            <span class="point-store">佐野本店</span>
+            <span class="point-level">通常</span>
+            <span class="point-vs">普段の金曜と比べて</span>
+            <span class="point-reason">金曜の平日で、普段どおりの人の流れが見込まれる見込みです</span>
+            <p class="point-sales"><span class="sales-label">売上見込み</span><b>約8万〜9.5万円</b><span class="sales-note">あくまで見込み（推定）です。</span></p>
+            <div class="point-evidence">
+              <span class="ev-label">根拠</span>
+              <ul>
+                <li>金曜の平日で、普段どおりの人の流れが見込まれる</li>
+                <li>佐野駅前のイルミネーションは点灯17:00からで、夜の駅前ににぎわいが出る</li>
+                <li>日中は晴れで最高17℃前後と出かけやすい天気</li>
+              </ul>
+            </div>
+          </div>
+          <div class="point ashi">
+            <span class="point-store">足利店</span>
+            <span class="point-level"><strong>強め</strong></span>
+            <span class="point-vs">普段の金曜と比べて</span>
+            <span class="point-reason">金曜の夜はイルミネーション帰りのお客さまの波及が見込める見込みです</span>
+            <p class="point-sales"><span class="sales-label">売上見込み</span><b>約11.5万〜13.5万円</b><span class="sales-note">あくまで見込み（推定）です。</span></p>
+            <div class="point-evidence">
+              <span class="ev-label">根拠</span>
+              <ul>
+                <li>あしかがフラワーパークのイルミネーションは点灯16:30ごろ、夜の部は21:00まで</li>
+                <li>金曜の夜はイルミネーション帰りのお客さまの波及が見込める</li>
+                <li>日中は晴れで最高17℃前後と出かけやすい天気</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <p class="surge-note"><span class="surge-label">⚠ 注意</span><span>繁忙期や観光客が増える日は、この見込みを<b>大きく上回る</b>場合があります</span></p>
+      </section>
+
+      <!-- ③ 今日のイベント -->
+      <section id="sec-event" aria-labelledby="event-head">
+        <div class="sec-head"><h2 id="event-head">今日のイベント</h2><span class="sub">地域全体 ・ 主要5件</span></div>
+        <div class="event-list">
+          <div class="event-row">
+            <div class="event-main">
+              <p class="event-name">あしかがフラワーパーク「光の花の庭」</p>
+              <p class="event-meta">足利市・迫間町<span class="dot">·</span>点灯 16:30ごろ〜21:00</p>
+              <p class="event-desc">500万球超のイルミネーション。25周年で高さ21mの大クリスマスツリーが新登場。</p>
+            </div>
+            <span class="impact ashi">足利・夜に強め</span>
+          </div>
+          <div class="event-row">
+            <div class="event-main">
+              <p class="event-name">FANTASTIC ILLUMINATION in SANO 2026</p>
+              <p class="event-meta">佐野市・佐野駅前<span class="dot">·</span>点灯 17:00〜24:00</p>
+              <p class="event-desc">佐野駅前を彩る冬のイルミネーション。観覧無料。</p>
+            </div>
+            <span class="impact sano">佐野・夜</span>
+          </div>
+          <div class="event-row">
+            <div class="event-main">
+              <p class="event-name">さの百景風景画展2026</p>
+              <p class="event-meta">佐野市・市民ギャラリー（佐野未来館2階）<span class="dot">·</span>開催 10:00〜16:00</p>
+              <p class="event-desc">佐野の街並みを描いた風景画の展示。入場無料、11月29日まで。</p>
+            </div>
+            <span class="impact sano">佐野・昼</span>
+          </div>
+          <div class="event-row">
+            <div class="event-main">
+              <p class="event-name">レモン牛乳コラボフェア</p>
+              <p class="event-meta">佐野市・佐野プレミアム・アウトレット<span class="dot">·</span>2027年3月31日まで開催</p>
+              <p class="event-desc">栃木の「レモン牛乳」と初タイアップしたコラボメニューの販売。2027年3月31日まで。</p>
+            </div>
+            <span class="impact sano">佐野・終日</span>
+          </div>
+          <div class="event-row">
+            <div class="event-main">
+              <p class="event-name">ちょい飲み 駅角おやま</p>
+              <p class="event-meta">小山市・JR小山駅在来線改札内<span class="dot">·</span>開催 16:00〜20:00</p>
+              <p class="event-desc">小山駅の駅ナカで栃木の地酒やクラフトビールを楽しむ立ち飲みイベント。</p>
+            </div>
+            <span class="impact">小山・夕方</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ④ 今週の見通し（7日間） -->
+      <section id="sec-week" aria-labelledby="outlook-head">
+        <div class="sec-head"><h2 id="outlook-head">今週の見通し（7日間）</h2><span class="sub">売上見込みは曜日ごとの基準から出した目安</span></div>
+        <p class="surge-note surge-note--week"><span class="surge-label">⚠ 注意</span><span>繁忙期や観光客が増える日は、この見込みを<b>大きく上回る</b>場合があります</span></p>
+        <table class="outlook">
+          <thead>
+            <tr><th>日付</th><th class="th-sano">佐野本店</th><th class="th-ashi">足利店</th></tr>
+          </thead>
+          <tbody>
+            <tr class="weekend">
+              <td><span class="d"><small>明日</small>11/28（<span class="sat">土</span>）<span class="w">雨のち晴れ</span></span></td>
+              <td class="c-sano"><span class="hours-line">11:00〜21:00<span class="through-tag">通し営業</span></span><span class="sales-line"><span class="s-label">売上見込み</span><b>約27万〜33万円</b></span><span class="sales-note">直近の土曜の実勢に寄せた目安</span></td>
+              <td class="c-ashi"><span class="hours-line">11:30〜15:00／17:00〜21:00</span><span class="sales-line"><span class="s-label">売上見込み</span><b>約13万〜16万円</b></span></td>
+            </tr>
+            <tr class="weekend">
+              <td><span class="d">11/29（<span class="sun">日</span>）<span class="w">晴れ</span></span></td>
+              <td class="c-sano"><span class="hours-line">11:00〜21:00<span class="through-tag">通し営業</span></span><span class="sales-line"><span class="s-label">売上見込み</span><b>約25万〜30万円</b></span></td>
+              <td class="c-ashi"><span class="hours-line">11:30〜15:00／17:00〜21:00</span><span class="sales-line"><span class="s-label">売上見込み</span><b>約15.5万〜19万円</b></span></td>
+            </tr>
+            <tr>
+              <td><span class="d">11/30（月）<span class="w">晴れ</span></span></td>
+              <td class="c-sano"><span class="hours-line">11:00〜15:00／17:00〜21:00</span><span class="sales-line"><span class="s-label">売上見込み</span><b>約9万〜11万円</b></span></td>
+              <td class="c-ashi"><span class="hours-line">11:30〜15:00／17:00〜21:00</span><span class="sales-line"><span class="s-label">売上見込み</span><b>約8.5万〜10.5万円</b></span></td>
+            </tr>
+            <tr>
+              <td><span class="d">12/1（火）<span class="w">晴れ</span></span></td>
+              <td class="c-sano"><span class="hours-line">11:00〜15:00／17:00〜21:00</span><span class="sales-line"><span class="s-label">売上見込み</span><b>約8万〜9.5万円</b></span></td>
+              <td class="c-ashi is-closed"><span class="closed">定休日</span><span class="closed-note">火曜定休</span></td>
+            </tr>
+            <tr>
+              <td><span class="d">12/2（水）<span class="w">晴れ時々曇り</span></span></td>
+              <td class="c-sano"><span class="hours-line">11:00〜15:00／17:00〜21:00</span><span class="sales-line"><span class="s-label">売上見込み</span><b>約8万〜9.5万円</b></span></td>
+              <td class="c-ashi"><span class="hours-line">11:30〜15:00／17:00〜21:00</span><span class="sales-line"><span class="s-label">売上見込み</span><b>約8.5万〜10.5万円</b></span></td>
+            </tr>
+            <tr>
+              <td><span class="d">12/3（木）<span class="w">晴れ時々曇り</span></span></td>
+              <td class="c-sano is-closed"><span class="closed">定休日</span><span class="closed-note">木曜定休</span></td>
+              <td class="c-ashi"><span class="hours-line">11:30〜15:00／17:00〜21:00</span><span class="sales-line"><span class="s-label">売上見込み</span><b>約9万〜11.5万円</b></span></td>
+            </tr>
+            <tr>
+              <td><span class="d">12/4（金）<span class="w">晴れ時々曇り</span></span></td>
+              <td class="c-sano"><span class="hours-line">11:00〜15:00／17:00〜21:00</span><span class="sales-line"><span class="s-label">売上見込み</span><b>約8万〜9.5万円</b></span></td>
+              <td class="c-ashi"><span class="hours-line">11:30〜15:00／17:00〜21:00</span><span class="sales-line"><span class="s-label">売上見込み</span><b>約8.5万〜10.5万円</b></span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="tiny-note">※ L.O.はいずれも各30分前です。売上見込みはあくまで目安（推定）です。</p>
+      </section>
+
+      <footer>
+        2026年11月27日時点の情報です。
+      </footer>
+
+    </div>
+  </body>
+</html>
